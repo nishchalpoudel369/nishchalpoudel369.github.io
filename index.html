@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nishchal Poudel | Personal Engineering Portfolio</title>
+  <meta
+    name="description"
+    content="Personal engineering portfolio of Nishchal Poudel — BEI student at Tribhuvan University, Institute of Engineering (IOE), Nepal. Electronics, Communication, AI, PCB Design, and Embedded Systems."
+  />
+  <link rel="canonical" href="https://www.nishchalpoudel.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nishchal Poudel | Personal Engineering Portfolio" />
+  <meta
+    property="og:description"
+    content="Engineering student pursuing B.E. in Electronics, Communication and Information Engineering (BEI) at Tribhuvan University, IOE, Nepal. Think. Design. Develop. Innovate."
+  />
+  <meta property="og:url" content="https://www.nishchalpoudel.com/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nishchal Poudel | Personal Engineering Portfolio" />
+  <meta
+    name="twitter:description"
+    content="BEI student at Tribhuvan University, IOE, Nepal — Electronics, AI, PCB Design, Embedded Systems, and Innovation."
+  />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Nishchal Poudel",
+      "url": "https://www.nishchalpoudel.com/",
+      "email": "mailto:nishchalpoudel369@gmail.com",
+      "telephone": "+9779743973823",
+      "jobTitle": "Engineering Student (BEI)",
+      "affiliation": {
+        "@type": "EducationalOrganization",
+        "name": "Tribhuvan University, Institute of Engineering (IOE)"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Nepal"
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M16 46V18h6l14 18V18h6v28h-6L22 28v18h-6z' fill='%2322d3ee'/%3E%3Ccircle cx='48' cy='18' r='4' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Nishchal Poudel Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="7" stroke="currentColor" stroke-width="2" />
+            <path d="M9 22V10h3.2l6.8 8.4V10H22v12h-3.1L12 13.5V22H9z" fill="currentColor" />
+            <circle cx="24" cy="8" r="2.2" fill="#f59e0b" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Nishchal Poudel</strong>
+          <small>BEI · IOE Nepal</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#lab">Engineering Lab</a>
+        <a href="#vision">Vision</a>
+        <a href="#contact">Connect</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Switch to light schematic theme"
+          aria-pressed="false"
+          title="Toggle Dark Lab / Light Schematic Theme"
+        >
+          <span class="theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="icon-btn mobile-only"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <a href="#about">About Me</a>
+      <a href="#interests">Technical Interests</a>
+      <a href="#lab">Interactive Lab</a>
+      <a href="#vision">My Vision</a>
+      <a href="#contact">Connect With Me</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="pcb-canvas" class="pcb-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Welcome to my personal portfolio!
+          </p>
+          <h1 id="hero-title">
+            Nishchal Poudel
+            <span class="title-sub">Personal Engineering Portfolio</span>
+          </h1>
+          <p class="hero-lead">
+            I am <strong>Nishchal Poudel</strong>, an engineering student pursuing a
+            <strong>Bachelor of Engineering in Electronics, Communication and Information Engineering (BEI)</strong>
+            at <strong>Tribhuvan University, Institute of Engineering (IOE), Nepal</strong>.
+          </p>
+          <p class="hero-body">
+            I am passionate about technology, innovation, electronics, programming, and exploring
+            the possibilities of Artificial Intelligence. My goal is to develop practical engineering
+            solutions, build innovative projects, and continuously expand my technical knowledge.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#interests" class="btn btn-primary">Explore Technical Interests</a>
+            <a href="#contact" class="btn btn-secondary">Connect With Me</a>
+          </div>
+
+          <ul class="hero-highlights" aria-label="Key Profile Highlights">
+            <li>
+              <span class="mono-label">Program</span>
+              <strong>B.E. Electronics, Communication &amp; Information (BEI)</strong>
+            </li>
+            <li>
+              <span class="mono-label">Institution</span>
+              <strong>Tribhuvan University, IOE · Nepal</strong>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero-card" aria-label="Engineering Telemetry Card">
+          <div class="card-topbar">
+            <span class="mono-badge">SYS // BEI-PROFILE-01</span>
+            <span class="signal-pill">Think · Design · Develop · Innovate</span>
+          </div>
+
+          <div class="motto-stepper" role="region" aria-label="Engineering Methodology">
+            <div class="stepper-tabs" role="tablist" aria-label="Think Design Develop Innovate">
+              <button type="button" class="step-tab is-active" role="tab" aria-selected="true" data-step="0">
+                <span class="step-num">01</span>
+                <span>Think</span>
+              </button>
+              <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="1">
+                <span class="step-num">02</span>
+                <span>Design</span>
+              </button>
+              <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="2">
+                <span class="step-num">03</span>
+                <span>Develop</span>
+              </button>
+              <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="3">
+                <span class="step-num">04</span>
+                <span>Innovate</span>
+              </button>
+            </div>
+
+            <div class="stepper-panel" id="motto-panel" aria-live="polite">
+              <h2 class="panel-heading" id="motto-heading">01. Think — Analytical Foundation</h2>
+              <p id="motto-desc">
+                Break down real-world engineering challenges through signal analysis, mathematical modeling,
+                and systems thinking across electronics, communication, and computation.
+              </p>
+              <div class="panel-tags" id="motto-tags">
+                <span>Problem Framing</span>
+                <span>Signal Theory</span>
+                <span>AI Exploration</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-spec">
+            <div>
+              <span class="mono-label">Location</span>
+              <strong>Nepal</strong>
+            </div>
+            <div>
+              <span class="mono-label">Focus</span>
+              <strong>Hardware + AI + Embedded</strong>
+            </div>
+            <div>
+              <span class="mono-label">Status</span>
+              <strong>Open to Collaborate</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Me & My Vision -->
+    <section id="about" class="section section-alt" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 // Profile &amp; Direction</span>
+          <h2 id="about-heading">About Me</h2>
+          <p class="section-subtitle">
+            Combining electronics, communication systems, and intelligent software to engineer practical solutions.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="spec-card">
+            <div class="spec-header">
+              <h3>Engineer Spec Sheet</h3>
+              <span class="mono-badge">BEI · TU-IOE</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Name</dt>
+                <dd>Nishchal Poudel</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Profession</dt>
+                <dd>Engineering Student</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Education</dt>
+                <dd>Bachelor of Engineering (BEI)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Institution</dt>
+                <dd>Tribhuvan University, Institute of Engineering</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Location</dt>
+                <dd>Nepal</dd>
+              </div>
+            </dl>
+          </div>
+
+          <article id="vision" class="vision-card" aria-labelledby="vision-heading">
+            <div class="spec-header">
+              <h3 id="vision-heading">My Vision</h3>
+              <span class="mono-badge accent">CORE MISSION</span>
+            </div>
+            <blockquote class="vision-quote">
+              “To become a skilled engineer and technology innovator by combining engineering knowledge,
+              creativity, and modern technologies to create meaningful solutions for real-world problems.”
+            </blockquote>
+            <div class="vision-pillars">
+              <div class="pillar">
+                <h4>Practical Engineering</h4>
+                <p>Bridging circuit-level understanding with reliable, real-world hardware and software builds.</p>
+              </div>
+              <div class="pillar">
+                <h4>Modern AI &amp; Systems</h4>
+                <p>Exploring how Artificial Intelligence and embedded computing amplify modern devices.</p>
+              </div>
+              <div class="pillar">
+                <h4>Continuous Learning</h4>
+                <p>Expanding technical depth across microprocessors, communications, and full-stack tooling.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Interests -->
+    <section id="interests" class="section" aria-labelledby="interests-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">02 // Domains of Exploration</span>
+            <h2 id="interests-heading">Technical Interests</h2>
+            <p class="section-subtitle">
+              Filter by engineering layer to inspect how each discipline fits together.
+            </p>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter Technical Interests">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+              All (7)
+            </button>
+            <button type="button" class="filter-btn" data-filter="hardware" aria-pressed="false">
+              Electronics &amp; Hardware
+            </button>
+            <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">
+              AI &amp; Software
+            </button>
+            <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">
+              Embedded &amp; Innovation
+            </button>
+          </div>
+        </div>
+
+        <div class="interests-grid" id="interests-grid">
+          <article class="interest-card" data-category="hardware">
+            <div class="interest-top">
+              <span class="interest-index">01</span>
+              <span class="domain-tag">Hardware &amp; Signals</span>
+            </div>
+            <h3>Electronics and Communication Engineering</h3>
+            <p>
+              Analog and digital electronics, signal processing, RF &amp; communication networks,
+              and modern information transmission principles.
+            </p>
+          </article>
+
+          <article class="interest-card" data-category="software">
+            <div class="interest-top">
+              <span class="interest-index">02</span>
+              <span class="domain-tag">Intelligence</span>
+            </div>
+            <h3>Artificial Intelligence and Machine Learning</h3>
+            <p>
+              Neural networks, pattern recognition, data-driven decision systems, and integrating
+              intelligent models into engineering workflows.
+            </p>
+          </article>
+
+          <article class="interest-card" data-category="hardware">
+            <div class="interest-top">
+              <span class="interest-index">03</span>
+              <span class="domain-tag">PCB &amp; Schematics</span>
+            </div>
+            <h3>Circuit Design and PCB Development</h3>
+            <p>
+              Schematic capture, multi-layer PCB routing, power integrity, component selection,
+              and hardware prototyping from breadboard to board layout.
+            </p>
+          </article>
+
+          <article class="interest-card" data-category="software">
+            <div class="interest-top">
+              <span class="interest-index">04</span>
+              <span class="domain-tag">Software</span>
+            </div>
+            <h3>Programming and Software Development</h3>
+            <p>
+              Clean algorithms, system programming, web interfaces, and software tools that make
+              complex hardware and engineering data intuitive to use.
+            </p>
+          </article>
+
+          <article class="interest-card" data-category="hardware">
+            <div class="interest-top">
+              <span class="interest-index">05</span>
+              <span class="domain-tag">Architecture</span>
+            </div>
+            <h3>Computer Hardware and Technology</h3>
+            <p>
+              Processor architectures, memory subsystems, digital logic design, and emerging
+              computing platforms powering modern engineering.
+            </p>
+          </article>
+
+          <article class="interest-card" data-category="systems">
+            <div class="interest-top">
+              <span class="interest-index">06</span>
+              <span class="domain-tag">Firmware &amp; MCU</span>
+            </div>
+            <h3>Embedded Systems and Microprocessors</h3>
+            <p>
+              Microcontroller interfacing, real-time sensor acquisition, low-level firmware,
+              and hardware-software co-design for responsive devices.
+            </p>
+          </article>
+
+          <article class="interest-card" data-category="systems">
+            <div class="interest-top">
+              <span class="interest-index">07</span>
+              <span class="domain-tag">Applied R&amp;D</span>
+            </div>
+            <h3>Innovation and Engineering Projects</h3>
+            <p>
+              Turning concepts into working prototypes — uniting electronics, code, and creativity
+              to address practical, real-world problems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Engineering Lab -->
+    <section id="lab" class="section section-alt" aria-labelledby="lab-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">03 // Interactive BEI Sandbox</span>
+            <h2 id="lab-heading">Signal &amp; Intelligence Lab</h2>
+            <p class="section-subtitle">
+              An interactive playground reflecting my two core worlds: Communication Signals and AI Decision Logic.
+            </p>
+          </div>
+
+          <div class="lab-mode-switch" role="tablist" aria-label="Engineering Lab Modes">
+            <button
+              type="button"
+              class="lab-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-signal"
+              id="tab-signal"
+              data-lab="signal"
+            >
+              Oscilloscope &amp; Modulation
+            </button>
+            <button
+              type="button"
+              class="lab-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-ai"
+              id="tab-ai"
+              data-lab="ai"
+            >
+              AI Perceptron Gate
+            </button>
+          </div>
+        </div>
+
+        <!-- Signal Mode -->
+        <div id="panel-signal" class="lab-panel" role="tabpanel" aria-labelledby="tab-signal">
+          <div class="lab-canvas-wrap">
+            <div class="scope-header">
+              <span class="mono-badge">CH1 // LIVE WAVEFORM</span>
+              <span class="scope-readout" id="scope-readout">MODE: PWM · f = 2.0 Hz · Duty = 50%</span>
+            </div>
+            <canvas id="scope-canvas" width="760" height="280" aria-label="Interactive signal oscilloscope plot"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="wave-type">Waveform / Modulation Type</label>
+              <select id="wave-type">
+                <option value="pwm">PWM (Embedded Control)</option>
+                <option value="am">AM (Amplitude Modulation)</option>
+                <option value="fm">FM (Frequency Modulation)</option>
+                <option value="sine">Pure Carrier Sine</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="label-row">
+                <label for="wave-freq">Frequency</label>
+                <span class="mono-value" id="wave-freq-val">2.0 Hz</span>
+              </div>
+              <input id="wave-freq" type="range" min="0.5" max="6" step="0.5" value="2" />
+            </div>
+
+            <div class="control-group">
+              <div class="label-row">
+                <label for="wave-param" id="wave-param-label">Duty Cycle</label>
+                <span class="mono-value" id="wave-param-val">50%</span>
+              </div>
+              <input id="wave-param" type="range" min="10" max="90" step="5" value="50" />
+            </div>
+
+            <div class="lab-note">
+              <strong>BEI Connection:</strong> Explore how microcontroller PWM duty cycles control power
+              hardware, or how AM/FM waves encode information across communication channels.
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Perceptron Mode -->
+        <div id="panel-ai" class="lab-panel" role="tabpanel" aria-labelledby="tab-ai" hidden>
+          <div class="ai-lab-grid">
+            <div class="ai-diagram-card">
+              <div class="scope-header">
+                <span class="mono-badge">NEURON // SINGLE PERCEPTRON</span>
+                <span class="scope-readout" id="ai-formula-readout">z = 1.0(1) + 1.0(0) - 1.5 = -0.50</span>
+              </div>
+
+              <div class="perceptron-visual" aria-live="polite">
+                <div class="node-col">
+                  <button type="button" class="input-node is-on" id="ai-x1" aria-pressed="true">
+                    <span>x₁</span>
+                    <strong>1</strong>
+                  </button>
+                  <button type="button" class="input-node" id="ai-x2" aria-pressed="false">
+                    <span>x₂</span>
+                    <strong>0</strong>
+                  </button>
+                </div>
+
+                <div class="weights-col">
+                  <div class="wire-label">w₁ = <span id="w1-badge">1.0</span></div>
+                  <div class="wire-label">w₂ = <span id="w2-badge">1.0</span></div>
+                </div>
+
+                <div class="sum-node">
+                  <span>Σ + b</span>
+                  <strong id="ai-z-val">-0.50</strong>
+                </div>
+
+                <div class="output-node" id="ai-output-node">
+                  <span>ŷ (Step)</span>
+                  <strong id="ai-output-val">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <label for="ai-preset">Logic Preset (Hardware meets AI)</label>
+                <select id="ai-preset">
+                  <option value="and">AND Gate (w₁=1.0, w₂=1.0, b=-1.5)</option>
+                  <option value="or">OR Gate (w₁=1.0, w₂=1.0, b=-0.5)</option>
+                  <option value="nand">NAND Gate (w₁=-1.0, w₂=-1.0, b=1.5)</option>
+                  <option value="custom">Custom Weights</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <label for="ai-w1">Weight w₁</label>
+                  <span class="mono-value" id="ai-w1-val">1.0</span>
+                </div>
+                <input id="ai-w1" type="range" min="-2" max="2" step="0.5" value="1" />
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <label for="ai-w2">Weight w₂</label>
+                  <span class="mono-value" id="ai-w2-val">1.0</span>
+                </div>
+                <input id="ai-w2" type="range" min="-2" max="2" step="0.5" value="1" />
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <label for="ai-bias">Bias b</label>
+                  <span class="mono-value" id="ai-bias-val">-1.5</span>
+                </div>
+                <input id="ai-bias" type="range" min="-2.5" max="2.5" step="0.5" value="-1.5" />
+              </div>
+
+              <div class="lab-note">
+                <strong>AI &amp; Digital Logic:</strong> Toggle inputs x₁ and x₂ to see how a single
+                artificial neuron learns digital logic gates like AND, OR, and NAND.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Connect With Me -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 // Get in Touch</span>
+          <h2 id="contact-heading">Connect With Me</h2>
+          <p class="section-subtitle">
+            Feel free to contact me for collaboration, technical discussions, engineering projects, and innovative ideas.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3>Contact Information</h3>
+
+            <div class="contact-item">
+              <div>
+                <span class="mono-label">Phone</span>
+                <a href="tel:+9779743973823" class="contact-link">+977 9743973823</a>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="+977 9743973823"
+                aria-label="Copy phone number +977 9743973823"
+              >
+                Copy
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <span class="mono-label">Email</span>
+                <a href="mailto:nishchalpoudel369@gmail.com" class="contact-link">nishchalpoudel369@gmail.com</a>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="nishchalpoudel369@gmail.com"
+                aria-label="Copy email address nishchalpoudel369@gmail.com"
+              >
+                Copy
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <span class="mono-label">Website</span>
+                <a href="https://www.nishchalpoudel.com" class="contact-link" rel="noopener noreferrer">www.nishchalpoudel.com</a>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://www.nishchalpoudel.com"
+                aria-label="Copy website URL https://www.nishchalpoudel.com"
+              >
+                Copy
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <span class="mono-label">Country</span>
+                <span class="contact-static">Nepal</span>
+              </div>
+              <span class="mono-badge">UTC+05:45</span>
+            </div>
+
+            <div class="motto-banner">
+              <span class="mono-label">Guiding Motto</span>
+              <p>Think. Design. Develop. Innovate.</p>
+            </div>
+          </div>
+
+          <form id="connect-form" class="connect-form" novalidate>
+            <h3>Quick Collaboration Composer</h3>
+            <p class="form-hint">
+              Compose an inquiry below to open directly in your email client or copy a structured message.
+            </p>
+
+            <div class="form-row">
+              <label for="sender-name">Your Name</label>
+              <input id="sender-name" name="name" type="text" placeholder="e.g., Aarav Sharma" autocomplete="name" required />
+            </div>
+
+            <div class="form-row">
+              <label for="topic-select">Topic</label>
+              <select id="topic-select" name="topic">
+                <option value="Collaboration">Collaboration</option>
+                <option value="Technical Discussion">Technical Discussion</option>
+                <option value="Engineering Project">Engineering Project</option>
+                <option value="Innovative Idea">Innovative Idea</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="sender-message">Message</label>
+              <textarea
+                id="sender-message"
+                name="message"
+                rows="4"
+                placeholder="Share your idea, project details, or technical topic..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Open in Email Client</button>
+              <button type="button" id="copy-draft-btn" class="btn btn-secondary">Copy Message Draft</button>
+            </div>
+            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Nishchal Poudel</strong> · <a href="https://www.nishchalpoudel.com" class="contact-link" rel="noopener noreferrer">www.nishchalpoudel.com</a> · BEI, Tribhuvan University (IOE), Nepal
+      </p>
+      <p class="footer-motto">Think. Design. Develop. Innovate.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
